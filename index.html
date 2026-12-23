@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>武汉光谷科技会展中心 · 3DGS · PLPro-A</title>
+  <meta name="description" content="武汉光谷科技会展中心的高斯泼溅（3D Gaussian Splatting）模型在线展示，浏览器实时渲染。">
+  <meta name="theme-color" content="#05090c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "@mkkellogg/gaussian-splats-3d": "./vendor/gaussian-splats-3d.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport" aria-label="3D Gaussian Splatting 视图"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <header class="brand">
+    <div class="brand-logo">
+      <span class="logo-top">3DGS</span>
+      <span class="logo-bot">PLPRO</span>
+    </div>
+    <div class="brand-text">
+      <div class="brand-line">
+        <span class="brand-key" id="brandKey">A</span>
+        <span class="brand-kicker" id="brandKicker">3DGS · PLPRO — A 库</span>
+      </div>
+      <h1 id="siteTitle">武汉光谷科技会展中心</h1>
+      <p class="site-sub" id="siteSub">3D Gaussian Splatting</p>
+    </div>
+  </header>
+
+  <nav class="topbar" aria-label="工具栏">
+    <div class="select-wrap" id="sceneWrap" hidden>
+      <select id="sceneSel" title="切换场景" aria-label="切换场景"></select>
+    </div>
+    <button class="tb" id="btnLocal" title="选择本地模型文件预览（不上传）">本地预览</button>
+    <button class="tb" id="btnReset" title="复位视角">复位</button>
+    <button class="tb" id="btnFlip" title="模型上下颠倒时点这里">翻转上下</button>
+    <button class="tb" id="btnFull" title="全屏">全屏</button>
+    <button class="tb tb-accent" id="btnGuide" title="怎么上传模型">上传指南</button>
+  </nav>
+
+  <div class="hud" id="hud" hidden>
+    <span class="hud-dot" id="hudDot"></span>
+    <span id="hudText">加载中…</span>
+    <span class="hud-bar"><i id="hudBar"></i></span>
+  </div>
+
+  <section class="empty" id="empty" hidden>
+    <div class="empty-card">
+      <div class="empty-eyebrow"><span id="emptyKey">A</span> / WAITING FOR MODEL</div>
+      <h2>等待上传模型</h2>
+      <p id="emptyHint">把模型放到 scenes/ 目录后，页面会自动加载它。</p>
+      <div class="empty-actions">
+        <button class="cta" id="btnGuide2">查看上传指南</button>
+        <button class="cta ghost" id="btnLocal2">先拖入本地模型看看</button>
+      </div>
+      <div class="empty-files">
+        <div class="ef-title">自动识别的文件名（放在仓库根目录的 <code>scenes/</code> 下）</div>
+        <ul>
+          <li><code>scenes/model.compressed.ply</code></li>
+          <li><code>scenes/model.ksplat</code></li>
+          <li><code>scenes/model.splat</code></li>
+          <li><code>scenes/model.spz</code></li>
+          <li><code>scenes/model.ply</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tips" id="tips">拖拽旋转 · 滚轮缩放 · 右键平移 · 也可把本地 .splat / .ply / .ksplat / .spz 直接拖进页面预览</footer>
+
+  <div class="drop" id="drop" aria-hidden="true">
+    <div class="drop-box">
+      <strong>松开即可预览</strong>
+      <span>.splat · .ply · .ksplat · .spz — 只在本地打开，不会上传</span>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept=".ply,.splat,.ksplat,.spz" hidden>
+
+  <div class="modal" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <button class="modal-x" id="guideClose" aria-label="关闭">×</button>
+      <div class="modal-eyebrow">HOW TO UPLOAD</div>
+      <h2 id="guideTitle">上传模型到 <span id="guideRepo">3DGS-PLPro-A</span></h2>
+      <div class="guide-body" id="guideBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="assets/config.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
